@@ -82,6 +82,10 @@ These steps address the traceable evidence and individual ownership criteria des
 
 **Demo transaction readiness:** Local checks passed and the Render revision was confirmed. Team sign-off awaits the independent results. Carry the tested live workspaces and receipts into Week 13 for owner-access and daily sales reconciliation. [Week 13 roadmap](../week-10/final-roadmap.md)
 
+| Contributor | Week 13 check and revision | Result | Evidence and follow-up |
+|---|---|---|---|
+| Ualson Tamang (@ualsom) | December 1 KST. Codex-assisted local owner activation, workspace isolation, and daily sales reconciliation across café, retail, and repair at [`00fefe2`](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/commit/00fefe2e5a76c3bfc9a91c97e64fee99b046a277). Windows, isolated SQLite, test email outbox, and simulated cash. | **Pass · Local.** The invited café owner opened the assigned workspace and received HTTP 403 when switching to retail. Café KRW 6,000, retail KRW 19,000, and repair KRW 15,000 each matched one paid receipt. The stock deltas and repair ticket matched expectations. The related backend tests passed 12/12. | [Expected and actual results, logs, and teammate procedure](../week-13/ualsom-handoff.md) · [KST cutoff run](evidence/ualsom-week13-sales-check.txt). Render and independent verification remain pending. [November 24 retry · Week 12 local evidence](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/22#issuecomment-7124147327). |
+
 ## November 25 feedback follow-up
 
 At about 14:16 KST, the PowerShell HTTP preflight returned HTTP 200 for the health and sign-in endpoints. The menu, inventory, and service-work endpoints returned HTTP 401 and required sign-in with two-factor verification. Checkout was blocked before any transaction, so the independent walkthrough remains pending. [Issue #22 preflight results](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/22#issuecomment-7153696090)

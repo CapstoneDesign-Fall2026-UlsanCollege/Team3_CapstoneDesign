@@ -1,0 +1,25 @@
+Started: 2026-12-01T16:11:13+09:00 (KST)
+Local Windows, Python 3.13.7, isolated SQLite, test email outbox, simulated payments
+Source revision: 00fefe2e5a76c3bfc9a91c97e64fee99b046a277
+Verification script SHA-256: 7457e45c9734180332c1a18e882db01866e955dbd2f52b3ec6bc4de5251cddac
+Working directory: .
+> python -B docs/week-13/verify_owner_sales.py
+
+<venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Cafe: owner activated with test-outbox MFA; assigned workspace opened
+Retail: owner activated with test-outbox MFA; assigned workspace opened
+Repair: owner activated with test-outbox MFA; assigned workspace opened
+Created one-use activation instructions in: <temporary test directory>/private/admin-activation.txt
+No password, factor seed or invitation token was printed.
+Invited café owner: activation and MFA passed; retail switch HTTP 403
+Retail owner reading café order: HTTP 404
+Cafe: 2026-12-01 KST, receipt #1 Espresso x2 KRW 6000, daily sales KRW 6000, paid orders 1
+  Espresso beans: 1000 -> 964 g
+Retail: 2026-12-01 KST, receipt #1 Cotton T-shirt x1 KRW 19000, daily sales KRW 19000, paid orders 1
+  T-shirt stock: 40 -> 39 pcs
+Repair: 2026-12-01 KST, receipt #1 Repair diagnosis x1 KRW 15000, daily sales KRW 15000, paid orders 1
+  Repair ticket #1: completed; inventory unchanged
+PASS: each report stayed isolated after all three payments; both cafe owners saw the same report
+
+Exit code: 0

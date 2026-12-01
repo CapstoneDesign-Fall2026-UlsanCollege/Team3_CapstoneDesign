@@ -1,0 +1,14 @@
+Started: 2026-12-01T15:55:00+09:00 (KST)
+Environment: local Windows, Python 3.13.7, isolated in-memory SQLite, simulated cash payment
+Clean source revision: 00fefe2e5a76c3bfc9a91c97e64fee99b046a277
+Working directory: smartserve-pos/backend
+> python -B -m unittest -v test_issue3.InventoryPaymentTests.test_sales_date_uses_korea_midnight_and_filters_rows
+
+test_sales_date_uses_korea_midnight_and_filters_rows (test_issue3.InventoryPaymentTests.test_sales_date_uses_korea_midnight_and_filters_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+OK
+
+Exit code: 0
