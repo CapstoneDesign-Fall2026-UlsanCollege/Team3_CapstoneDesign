@@ -1,0 +1,15 @@
+﻿SmartServe POS Week 13 QA environment
+Date: 2026-12-02 (Asia/Katmandu, UTC+05:45)
+Repository: Team3_CapstoneDesign
+Branch: main
+HEAD: 8742257d7ecf3ce1a745e69f86f3ab3eb1603694
+HEAD summary: Add shrey776 Week 3 reproduction check receipt
+Working tree at run: modified smartserve-pos/backend/app/tenancy.py; untracked docs/week-10-local-backup/ and docs/week-12/evidence-local-backup/.
+Platform: Windows; Windows PowerShell 5.1.26100.9818
+Node.js: v26.13.0
+npm: 11.20.0
+Frontend test runner: Vitest 4.1.12 (from npm test output)
+Frontend bundler: Vite 8.3.6 (from npm run build output)
+Backend: README-configured command is `python -m unittest discover -s backend -v`, run using `backend/.venv/Scripts/python.exe` (Python 3.13). Result: 46 passed, exit code 0. Initial attempts found system `python` unavailable and one venv launch returned Access is denied; the later successful venv run is captured in `../backend/unittest-week13.log`.
+Docker Compose: v5.5.1. Compose config validation ran. Docker Engine is not reachable at npipe:////./pipe/docker_engine, so no container/service health state was available.
+Secrets: No passwords, tokens, OAuth values, or database credentials are recorded in these artifacts.

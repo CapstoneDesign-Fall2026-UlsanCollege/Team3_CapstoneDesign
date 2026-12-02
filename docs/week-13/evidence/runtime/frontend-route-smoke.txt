@@ -1,0 +1,10 @@
+﻿Frontend route smoke - 2026-12-02 Asia/Katmandu
+Commit: 8742257d7ecf3ce1a745e69f86f3ab3eb1603694; branch main
+Vite dev server: http://127.0.0.1:5173 (local only)
+Backend API listener localhost:8000: unavailable (Test-NetConnection returned False)
+GET / -> 200; SPA root marker=True; content-type=text/html
+GET /login -> 200; SPA root marker=True; content-type=text/html
+GET /register -> 200; SPA root marker=True; content-type=text/html
+GET /activate -> 200; SPA root marker=True; content-type=text/html
+Expected for these static deep links: Vite returns the SPA shell with HTTP 200.
+Scope: HTTP route fallback only; this does not verify client-rendered navigation or backend/API workflows. No forms were submitted.

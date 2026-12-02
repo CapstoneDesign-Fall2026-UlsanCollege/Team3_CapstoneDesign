@@ -1,39 +1,51 @@
-# Final Demo Checklist — SmartServe POS
+﻿# Week 13 Final Demo Checklist - SmartServe POS
 
-## Before the demo
+**Readiness:** Conditional. Automated regression and production build pass. Owner email registration and live runtime health remain unresolved/blocked. Independent peer verification is pending.
 
-- [ ] Confirm the exact branch, commit SHA, and deployed/local build revision.
-- [ ] Confirm Docker/services are healthy or confirm the hosted URL is available.
-- [ ] Use a designated demo business and test data.
-- [ ] Confirm no secrets, customer data, or private tokens are visible.
-- [ ] Prepare a concise explanation that payments are simulated.
-- [ ] Confirm the demo database can be safely reset or restored if required.
+## Before demo
 
-## Suggested walkthrough
+- [ ] Use a clean, identified demo environment and record the exact deployed commit/image.
+- [ ] Confirm Docker/API/database health and capture actual health output.
+- [ ] Resolve and retest owner signup email delivery. Do not claim issue #27 is fixed without a successful activation email and account activation on the exact demo revision.
+- [ ] Keep all Gmail OAuth material private. Confirm only that required settings are present; do not print their values.
+- [ ] Ask an independent teammate to perform the walkthrough and record their identity, revision, timestamp, steps, expected/actual results, and genuine evidence.
+- [ ] Ensure demo data is synthetic and no personal customer information is shown.
+- [ ] State clearly that the payment processor is simulated.
 
-1. **Business configuration:** show the supported business profile and operation mode.
-2. **Catalog:** show an item and its price; explain prepared, stocked, or service item behavior where relevant.
-3. **Cashier:** create and save an order.
-4. **Payment:** complete a simulated payment and show the receipt.
-5. **Inventory:** show the expected stock movement for a prepared/stocked item.
-6. **Duplicate protection:** demonstrate that a second payment attempt is rejected without a second deduction, using safe test data.
-7. **Orders:** show order status and historical receipt behavior.
-8. **Service workflow:** show an appointment or repair ticket linked to checkout, if configured.
-9. **Sales:** select the relevant Korea-time date and reconcile total against paid rows.
-10. **Appearance:** demonstrate White, Dark, and Code themes if time allows.
+## Demo walkthrough
 
-## Evidence to capture
+### Account access and roles
 
-- [ ] Screenshot of successful simulated receipt.
-- [ ] Before/after inventory values for the relevant sale.
-- [ ] Duplicate payment response and unchanged stock.
-- [ ] Service ticket final status.
-- [ ] Sales dashboard date, paid-order count, and total.
-- [ ] Browser, OS, commit SHA, and KST timestamp.
+- [ ] Register or activate a test owner account in the configured demo environment; receive and use the email code.
+- [ ] Sign out and sign back in; verify a privileged owner completes MFA.
+- [ ] Verify cashier can access the cashier catalog but cannot access owner settings, inventory management, or sales dashboard.
+- [ ] Verify owner and cashier remain confined to their assigned business; verify a disabled cashier session is rejected.
 
-## Known caveats to disclose
+### Business and catalog
 
-- Payments are simulated, not real card/QR settlement.
-- Production payment gateway, tax/refund processing, and other unimplemented capabilities must not be represented as available.
-- Signup email issue #27 remains unresolved until a controlled retest proves otherwise.
-- Do not claim a peer-tested or production-ready status without the corresponding evidence.
+- [ ] Complete cafe setup with the intended table/takeaway workflow and catalog choice.
+- [ ] Add or edit a menu item with its recipe and an inventory item with a stock amount.
+- [ ] Confirm the order screen reflects the available catalog and business workflow.
+- [ ] Show the owner dashboard/business management and verify any setup edit preserves recorded history.
+
+### Order, payment, and recovery
+
+- [ ] Create a supported order and verify its initial open status and expected total.
+- [ ] Demonstrate failed simulated payment, then successful retry; verify stock changes only once.
+- [ ] Verify duplicate payment is rejected and paid order remains in history.
+- [ ] Cancel an unpaid test order, move it to Trash, restore it, and verify its status/history.
+- [ ] Do not permanently delete data during the demo unless a disposable test item is explicitly selected and action-time approval is given.
+
+### UI and errors
+
+- [ ] Navigate between cashier, orders, inventory, owner, and enabled work/table views according to role and business features.
+- [ ] Show an actionable error using a controlled test failure and verify the app preserves enough context to retry.
+- [ ] Confirm direct links to `/login`, `/register`, and `/activate` render the intended client-side pages, not only the SPA server shell.
+
+## Current QA evidence
+
+- Backend: 46 unittest cases passed on the local dirty worktree; see [backend output](evidence/backend/unittest-week13.log).
+- Frontend: 4 Vitest tests passed; [production build](evidence/frontend/build-week13.log) succeeded.
+- Local Vite route fallback returned HTTP 200 for `/`, `/login`, `/register`, and `/activate`; see [route smoke](evidence/runtime/frontend-route-smoke.txt). Client-rendered UI navigation was not verified.
+- Week 12 owner-registration email 503 remains open and live retest is blocked in this environment.
+- Peer verification: pending.

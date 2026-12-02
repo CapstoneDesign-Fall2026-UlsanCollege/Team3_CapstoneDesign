@@ -1,44 +1,35 @@
-# Bug Tracking and Resolution — Week 13
+# Week 13 Bug Tracking and Resolution - SmartServe POS
 
-## Defect recording standard
+## Open defects
 
-Each defect entry should include an ID, title, severity, affected revision, environment, reproduction steps, expected behavior, actual behavior, evidence, owner, fix reference, and retest outcome.
+### W13-B01 / GitHub issue #27 - Owner registration email returns HTTP 503
 
-## Known carry-forward defect
+- **Severity:** High. New owner signup cannot receive the activation link in the observed runtime.
+- **Priority:** P1 proposed; track with the existing GitHub issue.
+- **Status:** Open / unresolved. No fix or successful live retest is recorded.
+- **First observed:** November 24, 2026 (KST), local Docker Compose; see [Week 12 bug report](../week-12/bug-report-27.md) and [evidence index](../week-12/evidence-index.md).
+- **QA baseline:** HEAD `8742257d7ecf3ce1a745e69f86f3ab3eb1603694` on `main`; the test-time worktree also contained a pre-existing `backend/app/tenancy.py` edit, later included in the requested commit. Week 12 runtime provenance was a different revision and did not establish the exact mounted source/image.
 
-### BUG-27 — Owner registration email delivery returns HTTP 503
+**Reproduction steps from the recorded Week 12 attempt:**
 
-| Field | Record |
-|---|---|
-| Tracking issue | [GitHub Issue #27](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/27) |
-| First recorded | November 24, 2026 (Week 12) |
-| Environment | Local Docker Compose |
-| Observed UI | “Signup email is temporarily unavailable. Please try again later.” |
-| Observed API | OPTIONS `/auth/register` returned 200; POST `/auth/register` returned 503 |
-| Configuration inspection | Required Gmail sender/OAuth environment values were absent from the inspected API container; resolved Compose config showed only `DATABASE_URL` for API environment |
-| Likely investigation point | Gmail mailer configuration and delivery exception handling |
-| Exact request traceback | Not captured |
-| Confirmed fix | Not recorded |
-| Controlled post-fix retest | Not recorded |
-| Independent peer retest | Pending |
+1. Start SmartServe POS with the local Docker Compose environment.
+2. Open `/register`.
+3. Enter a valid business name and email, then submit the signup request.
+4. Observe the email-unavailable UI message and API request log.
 
-The Week 12 receipt says the API's runtime provenance was incomplete and a local tenancy edit existed in the working tree. Do not infer which image was running or whether that edit was mounted.
+**Expected:** With mail configured, receive the one-use activation link and get a 202 response. If delivery is not configured or fails, return the known actionable failure and preserve redacted diagnostic evidence.
 
-## Week 13 defect log
+**Recorded actual:** UI displayed `Signup email is temporarily unavailable. Please try again later.`; preflight returned 200 and POST `/auth/register` returned 503. Four requests were recorded with the same 503 in Week 12. The exact exception traceback was not captured.
 
-| ID | Summary | Severity | Status | Evidence |
-|---|---|---|---|---|
-| BUG-27 | Owner signup email HTTP 503 | High / release-impacting until resolved | Open / retest pending | Issue #27 and Week 12 QA records |
-| New Week 13 defects | None recorded in this document | — | Not assessed | Add entries after testing |
+**Current evidence and limits:**
 
-## Resolution workflow
+- Source review: `mailer.deliver()` requires `GMAIL_SENDER`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, and `GMAIL_REFRESH_TOKEN` for the Gmail API path. The registration handler catches delivery exceptions and returns 503.
+- Current `docker-compose.yml` passes only `DATABASE_URL` to `api` and has no Gmail `environment` entries or `env_file`. In non-production, `security_primitives.config()` also reads `LOCAL_ROOT/security-config.json` after checking environment variables. The two candidate host files checked for the current worktree (`smartserve-pos/backend/.smartserve-local/security-config.json` and repo-root `.smartserve-local/security-config.json`) are absent; their contents were not read. The current `./backend:/app` mount would expose the backend-local path inside the container.
+- This review's isolated automated security test does pass owner registration with `SMARTSERVE_ENV=test` and a private fake mail outbox. That does not exercise Gmail or prove the live issue fixed.
+- Week 12 evidence confirms the API environment and Compose config omitted Gmail values, but it does not record whether the non-production private-file fallback was present in that runtime. The missing configuration is strongly indicated but the exact exception was not captured. During this review, no API listener was available on `127.0.0.1:8000` and Docker Engine was unavailable. No current live registration request was made; no current live retest result is claimed.
 
-1. Reproduce on a known revision and isolated test environment.
-2. Capture redacted evidence and create/update the GitHub issue.
-3. Identify the smallest responsible code/configuration area.
-4. Implement a reviewed fix and link its commit/PR.
-5. Add or update a regression test.
-6. Rebuild/restart from the intended revision.
-7. Repeat the original reproduction and related regression checks.
-8. Obtain peer verification where required.
-9. Close the issue only after evidence supports closure.
+**Resolution criteria:** Configure valid Gmail send-only settings through a private deployment mechanism; capture a redacted delivery result/traceback; repeat owner signup and activation against the exact recorded image/revision; confirm the API/UI outcome; obtain an independent teammate retest. Never place credentials or activation tokens in these docs.
+
+## Defects found in this review
+
+No new reproducible application defect was demonstrated by the executed tests. Frontend live API error presentation and real owner registration remain blocked, so they are not classified as passing or as newly failed. See the risk register for test-environment limits.

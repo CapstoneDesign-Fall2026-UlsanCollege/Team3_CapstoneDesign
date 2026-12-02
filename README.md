@@ -26,7 +26,7 @@ Open **http://localhost:5173**. API documentation: http://localhost:8000/docs. P
 - Remove items from active lists while preserving historical records.
 - Switch White, Dark, and Code themes using the bottom-left palette button.
 
-Payments are simulated. All users share the database; test purchases change stock and sales. Owner-only access is not enforced yet.
+Payments are simulated. The application stores identity and memberships in a control database and routes each signed-in session to its authorized business data namespace. Backend middleware enforces authenticated sessions, role checks, CSRF checks on writes, and tenant selection. Test purchases change that business's stock and sales. This repository includes a Render service definition, but local documentation and automated tests do not by themselves prove that a live production deployment is healthy or security-audited.
 
 ## Guides
 
@@ -34,5 +34,6 @@ Payments are simulated. All users share the database; test purchases change stoc
 - [Free public-link setup](docs/online/README.md)
 - [Current verification](docs/online/latest-checks.md)
 - [Week 5 shared report](docs/week-05/weekly-report.md)
+- [Week 13 implementation and QA documentation](docs/week-13/README.md)
 
 The public sharing option uses this PC as the server and requires it to remain running. It is not permanent cloud hosting.

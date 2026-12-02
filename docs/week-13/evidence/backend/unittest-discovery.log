@@ -1,0 +1,6 @@
+﻿'python' is not recognized as an internal or external command,
+operable program or batch file.
+
+Command: python -m unittest discover -s backend -v
+Working directory: C:\Users\lama7\Smartserve\Team3_CapstoneDesign\smartserve-pos
+Exit code: 1

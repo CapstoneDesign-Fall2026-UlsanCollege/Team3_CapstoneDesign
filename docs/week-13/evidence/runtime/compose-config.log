@@ -1,0 +1,5 @@
+﻿WARNING: Error loading config file: open C:\Users\lama7\.docker\config.json: Access is denied.
+WARNING: Error loading config file: open C:\Users\lama7\.docker\config.json: Access is denied.
+
+Command: docker compose -f smartserve-pos/docker-compose.yml config --quiet
+Exit code: 0

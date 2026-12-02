@@ -1,59 +1,55 @@
-# Testing and Regression Report — Week 13
+﻿# Week 13 Testing and Regression Report - SmartServe POS
 
-## Status
+**Run date:** December 2, 2026 (Asia/Katmandu, UTC+05:45)
+**Repository:** `Team3_CapstoneDesign`
+**Branch / HEAD:** `main` / `8742257d7ecf3ce1a745e69f86f3ab3eb1603694`
+**HEAD summary:** `Add shrey776 Week 3 reproduction check receipt`
 
-No new Week 13 test execution is claimed by this document. The results below are historical Week 12 evidence and are retained as a baseline only.
+## Result summary
 
-## Historical baseline
-
-| Test group | Recorded result | Revision / date context | Status for Week 13 |
-|---|---|---|---|
-| Backend automated suite | 46 passed | Week 12 local run, Nov 23; report baseline `bcd1f3a...` | Not rerun |
-| OwnerManagement Vitest | 4 passed | Week 12 receipt, Nov 24 | Not rerun |
-| Frontend production build | Passed | Week 12 receipt, Nov 24 | Not rerun |
-| Café browser/API runner | 27 checks passed | Week 12 local run | Not rerun |
-| Business browser/API runner | 37 checks passed | Week 12 local run | Not rerun |
-| Independent live peer walkthrough | Pending | Week 12 handoff | Not completed |
-
-See [Week 12 weekly report](../week-12/weekly-report.md), [evidence index](../week-12/evidence-index.md), and [individual receipt](../week-12/receipts/LamaMuskan%28Sammygit15%29.md).
-
-## Week 13 execution record
-
-| Field | Entry |
-|---|---|
-| Branch | Pending local verification |
-| Commit SHA | Pending local verification |
-| Runtime / database | Pending |
-| Backend command and output | Not run / not recorded |
-| Frontend test command and output | Not run / not recorded |
-| Frontend build command and output | Not run / not recorded |
-| Browser / OS | Pending |
-| Test data isolation | Pending |
-| Tester | Pending |
-
-## Required regression scenarios
-
-| ID | Scenario | Expected behavior |
+| Area | Status | Result |
 |---|---|---|
-| REG-01 | Create an unpaid order | Order persists as open; no payment or stock movement yet |
-| REG-02 | Successful simulated payment | One receipt/payment; stock deducted once where recipe applies |
-| REG-03 | Duplicate payment attempt | HTTP 409; no second payment or stock movement |
-| REG-04 | Insufficient stock | Payment rejected; stock and payment ledger unchanged |
-| REG-05 | Historical receipt after catalog edit | Original item name and unit price remain unchanged |
-| REG-06 | Retail item checkout | One unit is deducted per sold unit |
-| REG-07 | Appointment checkout | Linked ticket reaches completed after successful payment |
-| REG-08 | Repair job checkout | Linked ticket reaches completed after successful payment |
-| REG-09 | Sales dashboard | Date, paid-order rows, and total reconcile in Asia/Seoul time |
-| REG-10 | Signup email | Test inbox receives the message and activation completes |
+| Backend unit tests | **Passed** | README-configured `python -m unittest discover -s backend -v` run through `backend/.venv/Scripts/python.exe`: 46 tests passed. Initial attempts were blocked by PowerShell/PATH access; the project venv command subsequently ran successfully. |
+| Frontend tests | **Passed** | `npm.cmd test`; 1 test file and 4 tests passed (Vitest 4.1.12). |
+| Frontend production build | **Passed** | `npm.cmd run build`; TypeScript check and Vite 8.3.6 production bundle completed; 25 modules transformed. |
+| Compose configuration | **Passed** | `docker compose -f smartserve-pos/docker-compose.yml config --quiet` returned exit code 0. Docker printed a warning that its user config file was inaccessible. |
+| Compose service health | **Blocked** | `docker compose ... ps --all` could not connect to the Docker Engine named pipe; service state and health checks could not be inspected. Services were not started. |
+| Assertion failures | **None observed** | All 46 backend tests and all 4 frontend tests passed. This is automated isolated coverage, not a live service or independent peer result. |
+| Skipped tests | **None** | No test cases were intentionally skipped. Runtime health checks were blocked by the unavailable engine. |
 
-## Evidence acceptance rules
+## Commands and outputs
 
-For each execution, preserve:
-- exact commit SHA and branch;
-- command or manual procedure;
-- environment and runtime provenance;
-- expected and actual values;
-- pass/fail/blocked/not-tested status;
-- redacted log, screenshot, or CI link.
+The backend command is documented in `smartserve-pos/README.md` under Acceptance checks. The tests use `unittest`; no backend pytest configuration file was found in the prior configuration inspection. The frontend scripts in `smartserve-pos/frontend/package.json` define `test` as `vitest run` and `build` as `tsc -b && vite build`.
 
-Do not copy historical counts into the Week 13 result column. A rerun on a different SHA is a new result.
+Commands actually attempted:
+
+```powershell
+# From smartserve-pos/
+python -m unittest discover -s backend -v
+.\backend\.venv\Scripts\python.exe -m unittest discover -s backend -v
+
+# From smartserve-pos/frontend/
+npm.cmd test
+npm.cmd run build
+
+# From repository root
+docker compose -f smartserve-pos/docker-compose.yml config --quiet
+docker compose -f smartserve-pos/docker-compose.yml ps --all
+```
+
+Initial system-Python and venv-launch attempts exited 1 and 103, respectively; the configured base Python path initially returned Access denied. The suite was later run successfully with the project venv executable. It completed 46 tests in 6.397 seconds with `OK`; full output is in [unittest-week13.log](evidence/backend/unittest-week13.log). The suite ran against the dirty worktree described below, not a clean checkout of HEAD.
+
+Vitest passed all 4 tests. The run emitted a non-fatal Vite config-loader warning about ESM syntax in `vite.config.ts` being loaded as CommonJS. The build also completed successfully with that warning. Full captured output is linked in the [frontend evidence index](evidence-index.md).
+
+Compose configuration parsed successfully. The service listing could not reach `npipe:////./pipe/docker_engine` and reported that the system could not find the file. Port 8000 was also unavailable. Thus no service health or live HTTP/API regression claim is made. Compose command output is in [runtime evidence](evidence/runtime/compose-services.log) and [config validation output](evidence/runtime/compose-config.log). During a local Vite smoke check, GET requests to `/`, `/login`, `/register`, and `/activate` all returned HTTP 200 with the SPA root marker; this validates the dev-server fallback only, not client-rendered navigation. See [route smoke output](evidence/runtime/frontend-route-smoke.txt).
+
+## Environment and repository risks
+
+- Environment details and provenance are recorded in [environment.txt](evidence/runtime/environment.txt).
+- At test time, `smartserve-pos/backend/app/tenancy.py` had a pre-existing local modification changing the default `LOCAL_ROOT`; the untracked `docs/week-10-local-backup/` and `docs/week-12/evidence-local-backup/` directories were also present. They were preserved. Tests passed with the edit present. However, security acceptance tests override `SMARTSERVE_LOCAL_DATA` to a temporary path, so the changed default path itself was not specifically exercised. HEAD SHA alone does not identify that dirty worktree.
+- The repository's `.pytest_cache` directory produced a permission warning in Git status; no cache contents were changed.
+- No unrelated application code was changed during this QA run. No credentials or secrets were copied into evidence.
+
+## Follow-up
+
+The backend suite is complete for this run. Remaining follow-up is to review the local `LOCAL_ROOT` path change with a targeted test, restore Docker/API availability before live runtime checks, retest issue #27 with private mail settings, and obtain independent peer verification. Preserve and identify the dirty tenancy change when comparing results to the recorded HEAD SHA.
