@@ -32,3 +32,8 @@ This index links captured output from the Week 13 runs. The initial Python launc
 - [AI use and code ownership audit](ai-use-and-code-ownership-audit.md)
 
 See the [testing and regression report](testing-and-regression-report.md) for status classification, command context, warnings, limitations, and follow-up.
+
+## daydevil80 Render handoff evidence
+
+- [December 2 Render preflight](evidence/runtime/daydevil80-render-preflight.md) — live deploy SHA, signed-out HTTP responses, and the first protected step.
+- [Contribution receipt](receipts/daydevil80.md)

@@ -6,7 +6,7 @@ This handoff gives a new reader a short route from the public sign-in page to th
 
 ## Where to start
 
-Open the [Week 13 setup guide](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/blob/codex/week-13-handoff/docs/week-13/setup-guide.md) and follow it in a private browser window.
+Open the [Week 13 setup guide](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/blob/main/docs/week-13/setup-guide.md) and follow it in a private browser window.
 
 | Step | Where to go | Expected result |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Keep the trial read-only. Leave orders, payments, profiles, and stock untouched.
 
 ## Evidence available to the reader
 
-The team’s December 2 Codex-assisted preflight reached the sign-in page (HTTP 200) and stopped at the signed-out menu (HTTP 401). Render listed build `0966ddce7fba1117ce8660f3aa39890e440f5908` as live at the time. The protected workflow remains unverified by that preflight. [Peer Test Notes](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/blob/codex/week-13-handoff/docs/week-13/peer-test-notes.md) · [Render deploy record](https://dashboard.render.com/web/srv-dbc8jbifngtc739d85q0/deploys/dep-dc3t3qs9v7es73d6t2j0)
+The team’s December 2 Codex-assisted preflight reached the sign-in page (HTTP 200) and stopped at the signed-out menu (HTTP 401). Render listed build `0966ddce7fba1117ce8660f3aa39890e440f5908` as live at the time. The protected workflow remains unverified by that preflight. [Peer Test Notes](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/blob/main/docs/week-13/peer-test-notes.md) · [Render deploy record](https://dashboard.render.com/web/srv-dbc8jbifngtc739d85q0/deploys/dep-dc3t3qs9v7es73d6t2j0)
 
 For an independent attempt, record the active deploy SHA, KST time, available access, steps reached, and the exact response or blocker. Post the observation under the tester’s own login in [Issue #22](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/22).
 

@@ -50,7 +50,7 @@ Each member should confirm or update their own row and link personal Week 13 evi
 
 | Member | Current result and evidence |
 | --- | --- |
-| Sherap Hyolmo (@daydevil80) | Coordinated the Week 13 documentation and access handoff. Codex assisted with the documentation and read-only HTTP preflight. Verified the recorded deploy and documented the 401 boundary. [Peer Test Notes](peer-test-notes.md) |
+| Sherap Hyolmo (@daydevil80) | Coordinated the Week 13 documentation and access handoff. Codex assisted with the documentation and read-only HTTP preflight. Verified the recorded deploy and documented the 401 boundary. [Contribution receipt](receipts/daydevil80.md) · [Render preflight evidence](evidence/runtime/daydevil80-render-preflight.md) |
 | Ualson Tamang (@ualsom) | Submitted a December 1 Codex-assisted local owner access and sales check with isolated SQLite and a test mail outbox at `00fefe2`. [PR #33](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/pull/33) |
 | Lama Muskan (@Sammygit15) | Initial Week 13 documentation published on `main`, including the shared report and setup guide. Personal confirmation or a reader result is pending. [Documentation commit](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/commit/41e7d2c) |
 | Shuzita Majhi (@Shuzita) | [Reader handoff](shuzita/README.md) and [delivery receipt](shuzita/receipt.md) prepared for review. Independent trial pending. |
