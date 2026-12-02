@@ -16,6 +16,6 @@ No signed-in views, workspace isolation, or checkout were exercised. The request
 
 ## Non-author trial
 
-Preferred reader: a student from another team if access permits, otherwise @Shuzita or another teammate who did not write the guide. Follow the [written route](setup.md) without coaching. Record the result in [Issue #22](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/22) and link it from the shared report.
+Preferred reader: a student from another team if access permits, otherwise @Shuzita or another teammate who did not write the guide. Follow the [written route](setup-guide.md) without coaching. Record the result in [Issue #22](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/22) and link it from the shared report.
 
 Record your GitHub login, time in KST, deployment SHA and instructions revision, starting point, access available, steps attempted, expected and actual results, first confusing or blocked step, and Pass/Fail/Blocked. Include a sanitized screenshot or response if useful. Follow the read-only boundary.

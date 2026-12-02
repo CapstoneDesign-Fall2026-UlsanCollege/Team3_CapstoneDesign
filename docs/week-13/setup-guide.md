@@ -23,3 +23,43 @@ docker compose -p smartserve-week13 ps
 ```
 
 Expect the frontend at http://localhost:5173 and HTTP 200 with `{"status":"ok"}` at http://localhost:8000/health. For signed-in local testing, follow the [secure setup guide](../../smartserve-pos/SECURITY-SETUP.md) with isolated development data. Owner registration returned HTTP 503 in a Week 12 Compose run. If it recurs, capture the first failing step and sanitized output. [Issue #27](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team3_CapstoneDesign/issues/27)
+
+## Stop and restart
+
+```powershell
+docker compose -p smartserve-week13 stop
+docker compose -p smartserve-week13 up -d
+```
+
+Use the same project name to retain the same named database volume. Do not use `down -v` unless you intentionally want to delete local database data.
+
+## Local tests
+
+Backend tests (inside the API container):
+
+```powershell
+docker compose -p smartserve-week13 exec -T api python -m unittest discover -v
+```
+
+Frontend build (inside the web container):
+
+```powershell
+docker compose -p smartserve-week13 exec -T web npm run build
+```
+
+Frontend tests may be run in the frontend project using `npm.cmd test` on Windows PowerShell if the local Node environment is installed.
+
+Record the exact revision, command, output, and environment for every test run. The commands above are instructions, not evidence that Week 13 tests have been executed.
+
+## Troubleshooting
+
+| Symptom | First checks |
+|---|---|
+| Docker engine unavailable | Start Docker Desktop and wait for its Linux engine |
+| Port already allocated | Identify and stop the process/project using the port |
+| API unhealthy | Inspect API logs and resolved Compose configuration |
+| Old UI | Refresh browser; rebuild the frontend image if code changed |
+| Signup email unavailable | Check private Gmail/API configuration and Issue #27; never publish credentials |
+| Database data missing | Confirm the Compose project name and volume; do not delete volumes while investigating |
+
+For full application usage, business configuration, and feature limitations, see [smartserve-pos/README.md](../../smartserve-pos/README.md).
