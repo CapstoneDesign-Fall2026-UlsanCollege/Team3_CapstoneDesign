@@ -50,6 +50,8 @@ Team 3 · Weeks 11–16
 
 ### Week 13 — Check accounts and owner reports
 
+**December 2 handoff risk:** Render listed `0966ddce` as live. Public sign-in responded, but the signed-out menu check stopped at HTTP 401. @daydevil80 will coordinate approved demo access and a non-author read-only retrial. If access is unavailable, show the public sign-in and explain the linked local evidence. A signed-in live fallback has yet to be verified. See the [Week 13 report](../week-13/weekly-report.md) and [Peer Test Notes](../week-13/peer-test-notes.md).
+
 - **P1:** Invite a test owner and verify that they can activate their account and open their assigned workspace.
 - **P1:** Use a second account to check that it cannot see the first workspace. Match paid orders, receipts, stock where applicable, and daily sales in each demo workspace.
 - **P2:** On a test business, stop POS access, confirm the owner is blocked, then resume it and confirm the owner can sign in again.
@@ -96,4 +98,3 @@ Team 3 · Weeks 11–16
 6. **Invitation retry.** Resend a failed owner invitation from the saved workspace without creating another business or membership.
 7. **Extra workflow demo.** Show a table bill, walk-in queue, or repair job that the main demo does not already cover.
 8. **Extra added language.** Use different languages according to the user preferance.
-
