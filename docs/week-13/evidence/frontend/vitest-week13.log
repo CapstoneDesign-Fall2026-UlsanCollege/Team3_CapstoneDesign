@@ -1,0 +1,21 @@
+﻿
+> smartserve-pos-web@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 C:/Users/lama7/Smartserve/Team3_CapstoneDesign/smartserve-pos/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:03:33
+   Duration  1.71s (transform 115ms, setup 145ms, import 138ms, tests 360ms, environment 893ms)
+
+
+Command: npm.cmd test
+Working directory: C:\Users\lama7\Smartserve\Team3_CapstoneDesign\smartserve-pos\frontend
+Date: 2026-12-02 (Asia/Katmandu)
+Exit code: 0

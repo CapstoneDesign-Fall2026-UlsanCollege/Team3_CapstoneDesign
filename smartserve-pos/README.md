@@ -1,10 +1,10 @@
 # SmartServe POS
 
-Invite-only multi-business POS built with React/TypeScript/Vite, FastAPI/SQLAlchemy, PostgreSQL, and Docker Compose.
+Multi-business POS built with React/TypeScript/Vite, FastAPI/SQLAlchemy, PostgreSQL, and Docker Compose. Owners can self-register at `/register` through a one-use email activation link; the platform administrator can also invite owners. Owners invite cashiers for their own business. Sign-in and privileged access use individual accounts and email MFA.
 
 ## Business setup and presets
 
-See [secure account and Gmail setup](SECURITY-SETUP.md) before running this version. Shared demo passwords have been removed. Only the designated platform administrator can create businesses and run `/setup`; owners and cashiers receive individual invitations.
+See [secure account and Gmail setup](SECURITY-SETUP.md) before running this version. Shared demo passwords have been removed. A new owner can create a workspace through signup and complete its initial setup; the designated platform administrator manages platform-wide workspaces and can also issue owner invitations. Cashiers receive invitations from an owner for that same business.
 
 New stores start with a profile-first setup after platform-admin sign-in:
 
@@ -14,7 +14,7 @@ New stores start with a profile-first setup after platform-admin sign-in:
 4. Keep your current catalog, use editable sample items, or start empty. Sample/empty choices archive existing catalog items rather than deleting history or stock. Archived catalog items can be restored in owner management. Review sample opening stock and prices before use.
 5. Review the profile and open the configured POS. Edit it later from the owner dashboard. Settle open bills and complete/cancel work before disabling its workflow.
 
-**Working tools:** table selection, saved table bills, additional items on open table bills, product/recipe stock deductions, fixed-price services, staff/resource appointment scheduling with overlapping-time rejection, walk-in queue, repair-job status tracking, and linked service checkout. A paid work bill completes its work item; cancelled unpaid bills can be replaced. Appointments/job details require an owner session. The floor table board and ordinary checkout follow the existing public demo model.
+**Working tools:** table selection, saved table bills, additional items on open table bills, product/recipe stock deductions, fixed-price services, staff/resource appointment scheduling with overlapping-time rejection, walk-in queue, repair-job status tracking, and linked service checkout. A paid work bill completes its work item; cancelled unpaid bills can be replaced. Appointments/job details require an owner session. Domain APIs require an authenticated session scoped to an active business membership; owner and platform routes apply role restrictions.
 
 Catalog items support prepared recipes, stocked products (one connected `pcs` inventory item per sale), and services without stock consumption. Search by name/category/SKU. Tables are released when their bill is paid/cancelled. Changes to business type never rewrite order item snapshots or totals. Configuration changes preserve stock and use additive tables.
 
@@ -35,9 +35,9 @@ Select the `fullstack` branch in Render's New Blueprint screen. The Blueprint
 file is `render.yaml` at the repository root. Paste a Neon PostgreSQL connection
 string into Render's `DATABASE_URL` setting and keep the Free plan.
 
-The website and API share the same public origin. Configure the Gmail HTTPS API and security environment variables in [SECURITY-SETUP.md](SECURITY-SETUP.md) before deploying. On the first properly configured startup, only the designated admin receives an activation link. The admin chooses a private passphrase and verifies their email; owners are invited per business and must also verify email codes. Cashiers have separate credentials and can be required to verify email too.
+The website and API share the same public origin. Configure the Gmail HTTPS API and security environment variables in [SECURITY-SETUP.md](SECURITY-SETUP.md) before deploying. On the first properly configured startup, only the designated admin receives an activation link. The admin chooses a private passphrase and verifies their email. Owners can self-register or receive a platform invitation; they must complete email verification/MFA. Cashiers have separate credentials; an owner can require cashier email MFA when inviting staff.
 
-There is no default shared owner password. `/platform` is admin-only, `/setup` is admin-only, and ordinary sign-in sends each user to their authorized workspace. The legacy database is preserved as an unassigned business for the admin to claim/manage. Other businesses use isolated PostgreSQL schemas. All payments are simulated.
+There is no default shared owner password. `/platform` is platform-admin-only. An owner completes their own first `/setup`; platform-admin setup is limited to an already onboarded business. Ordinary sign-in sends each user to their authorized workspace. Existing default-schema POS data is mapped to the `legacy` business; the platform admin can select it and manage membership. Other PostgreSQL businesses use isolated schemas. All payments are simulated.
 
 The free service can sleep when idle, so its first response may be slow.
 
@@ -143,7 +143,9 @@ Keep the same project name to retain the same named database volume. Do not remo
 
 [Public-link instructions](../docs/online/README.md) cover prerequisites, startup, stopping, and temporary URL behaviour. The actual app and PostgreSQL database run on this PC, which must remain awake and connected.
 
-Payments and stock are sample/simulated data. Real gateways, enforced user roles, physical stock measurement, supplier workflows, multi-branch support, and production hosting are not included.
+For current authentication, architecture, API, tenancy, deployment and Week 13 QA details, see the [Week 13 documentation index](../docs/week-13/README.md).
+
+Payments are simulated and do not settle through an external provider. Role-based access and business-scoped data isolation are implemented, but the repository does not claim an independent production security audit. Physical stock measurement, supplier workflows, multi-branch operations, tax/refund processing, and offline checkout are not implemented. A Render blueprint is present; verify any live deployment separately.
 
 ### Editing existing items
 

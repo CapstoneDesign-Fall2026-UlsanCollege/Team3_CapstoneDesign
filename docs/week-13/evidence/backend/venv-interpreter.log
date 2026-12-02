@@ -1,0 +1,6 @@
+﻿did not find executable at 'C:\Users\lama7\AppData\Local\Programs\Python\Python313\python.exe': Access is denied.
+
+
+Command: .\backend\.venv\Scripts\python.exe -m unittest discover -s backend -v
+Working directory: C:\Users\lama7\Smartserve\Team3_CapstoneDesign\smartserve-pos
+Exit code: 103

@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from .database import Base, engine
 from .identity_models import IdentityBase, Store
 
-LOCAL_ROOT = Path(os.getenv("SMARTSERVE_LOCAL_DATA", str(Path(__file__).resolve().parents[3] / ".smartserve-local")))
+LOCAL_ROOT = Path(os.getenv("SMARTSERVE_LOCAL_DATA", str(Path(__file__).resolve().parents[1] / ".smartserve-local")))
 
 
 @lru_cache(maxsize=256)
