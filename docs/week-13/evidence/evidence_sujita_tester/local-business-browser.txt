@@ -1,0 +1,6 @@
+Date: 2026-12-02T18:33:29.6278370+09:00
+Source: 0966ddce7fba1117ce8660f3aa39890e440f5908
+Environment: isolated local SQLite and synthetic data
+Command: python verify_business.py --browser <Chrome executable> --output <isolated QA folder>
+PASS: 39 business browser/API checks
+Exit code: 0

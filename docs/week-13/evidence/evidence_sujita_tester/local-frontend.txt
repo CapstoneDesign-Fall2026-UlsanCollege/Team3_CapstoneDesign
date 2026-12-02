@@ -1,0 +1,59 @@
+Date: 2026-12-02T18:31:48.9562782+09:00
+Source: 0966ddce7fba1117ce8660f3aa39890e440f5908
+Node: v24.14.0
+npm: 11.9.0
+
+Command: npm ci
+
+added 116 packages, and audited 117 packages in 3s
+
+26 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm notice
+npm notice New minor version of npm available! 11.9.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+Exit code: 0
+
+Command: npm test
+
+> smartserve-pos-web@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 D:/SmartServe_Shuzita_QA/smartserve-pos/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:31:53
+   Duration  1.53s (transform 79ms, setup 137ms, import 101ms, tests 336ms, environment 790ms)
+
+Exit code: 0
+
+Command: npm run build
+
+> smartserve-pos-web@0.1.0 build
+> tsc -b && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 121 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.52 kB │ gzip:  0.32 kB
+dist/assets/index-BjhSOc-O.css   40.93 kB │ gzip:  9.08 kB
+dist/assets/max-h_SrPGoI.js     254.05 kB │ gzip: 65.15 kB
+dist/assets/index-D0o80nN1.js   318.52 kB │ gzip: 95.71 kB
+
+✓ built in 2.67s
+Exit code: 0

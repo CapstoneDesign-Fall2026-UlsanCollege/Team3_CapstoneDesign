@@ -1,0 +1,14 @@
+Time (KST): 2026-12-02T18:32:59+09:00
+Operator: Codex-assisted browser check for the handoff package
+Render build at preflight: 0966ddce7fba1117ce8660f3aa39890e440f5908
+Access: clean signed-out browser context; no credentials or form submissions
+Browser: Chrome 158.0.8127.37, Windows, desktop viewport 1365 x 900
+GET /login attempt 1: HTTP 200
+Rendered page title: SmartServe POS
+Rendered sign-in text: S SmartServe YOUR BUSINESS, PROTECTED Welcome back. Sign in to the workspace your account is authorized to use. Email address Passphrase Sign in Create your own business Forgot password?
+Screenshot: 01-render-sign-in.png
+GET /menu attempt 1: HTTP 401
+Response: {"detail":"Sign in and complete two-factor verification"}
+Screenshot: 02-render-menu-access-boundary.png
+GET /health: HTTP 200 {"status":"ok"}
+Signed-in workspace, receipt/sales reading, and email delivery: not run (no approved demo session).
