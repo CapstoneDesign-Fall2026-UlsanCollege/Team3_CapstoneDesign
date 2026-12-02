@@ -2,7 +2,7 @@
 
 **Team 3 · SmartServe POS · December 2, 2026 (KST)**
 
-**Deliverable:** Read-only demo handoff, evidence package, and shared-report entry. Prepared for Shuzita’s review and submission, with Codex assistance for Team 3.
+**Deliverable:** Read-only demo handoff, evidence package, and shared-report entry. Prepared for Shuzita’s review and submission for Team 3.
 
 | Work delivered | Evidence and outcome |
 | --- | --- |
