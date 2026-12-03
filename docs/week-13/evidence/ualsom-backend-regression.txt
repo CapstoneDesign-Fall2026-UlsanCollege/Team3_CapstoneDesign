@@ -1,0 +1,26 @@
+Started: 2026-12-01T16:11:13+09:00 (KST)
+Local Windows, Python 3.13.7, isolated SQLite, test email outbox, simulated payments
+Source revision: 00fefe2e5a76c3bfc9a91c97e64fee99b046a277
+Existing backend regression tests
+Working directory: smartserve-pos/backend
+> python -B -m unittest -v test_security test_issue3
+
+test_account_mfa_permissions_and_cross_business_isolation (test_security.SecurityAcceptanceTests.test_account_mfa_permissions_and_cross_business_isolation) ... ok
+test_private_automatic_admin_bootstrap (test_security.SecurityAcceptanceTests.test_private_automatic_admin_bootstrap) ... ok
+test_cancelled_order_cannot_be_paid_or_counted_as_sale (test_issue3.InventoryPaymentTests.test_cancelled_order_cannot_be_paid_or_counted_as_sale) ... ok
+test_failed_payment_then_retry (test_issue3.InventoryPaymentTests.test_failed_payment_then_retry) ... ok
+test_insufficient_stock (test_issue3.InventoryPaymentTests.test_insufficient_stock) ... ok
+test_latte_and_duplicate_after_new_session (test_issue3.InventoryPaymentTests.test_latte_and_duplicate_after_new_session) ... ok
+test_ledger_guard_even_if_status_is_inconsistent (test_issue3.InventoryPaymentTests.test_ledger_guard_even_if_status_is_inconsistent) ... ok
+test_order_keeps_original_unit_price_after_menu_price_change (test_issue3.InventoryPaymentTests.test_order_keeps_original_unit_price_after_menu_price_change) ... ok
+test_paid_order_cannot_be_cancelled (test_issue3.InventoryPaymentTests.test_paid_order_cannot_be_cancelled) ... ok
+test_sales_date_uses_korea_midnight_and_filters_rows (test_issue3.InventoryPaymentTests.test_sales_date_uses_korea_midnight_and_filters_rows) ... ok
+test_two_latte_order_deducts_recipe_once_after_cash_retry (test_issue3.InventoryPaymentTests.test_two_latte_order_deducts_recipe_once_after_cash_retry) ... ok
+test_unique_order_ids (test_issue3.InventoryPaymentTests.test_unique_order_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.274s
+
+OK
+
+Exit code: 0
