@@ -1,5 +1,5 @@
 """Control-plane identity tables; never replicated into a tenant schema."""
-from sqlalchemy import Boolean, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint, text
+from sqlalchemy import Boolean, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -34,8 +34,6 @@ class User(IdentityBase):
     email_verified_at: Mapped[float | None] = mapped_column(Float, nullable=True)
     recovery_hashes: Mapped[str] = mapped_column(Text, default="[]")
     created_at: Mapped[float] = mapped_column(Float)
-    __table_args__ = (Index("uq_single_platform_admin", "platform_admin", unique=True,
-                           postgresql_where=text("platform_admin = true"), sqlite_where=text("platform_admin = 1")),)
 
 
 class Membership(IdentityBase):

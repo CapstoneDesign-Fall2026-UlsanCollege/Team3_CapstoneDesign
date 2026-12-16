@@ -17,7 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.database import engine
-from app.identity_models import Invitation, User
+from app.identity_models import Invitation, Store, User
 from app.security import audit, identity_db
 from app.security_primitives import auth_key, config, email_address, token_hash
 from app.tenancy import LOCAL_ROOT, initialize_identity
@@ -43,6 +43,7 @@ def bootstrap(output):
     if output.exists():
         raise RuntimeError("Choose a new private output file; existing files are never overwritten")
     with identity_db() as db:
+        db.execute(select(Store.id).where(Store.id == "legacy").with_for_update()).scalar_one()
         if db.scalar(select(User.id).where(User.platform_admin.is_(True))):
             raise RuntimeError("A platform administrator already exists; bootstrap is permanently closed for this database")
         if db.scalar(select(User.id).where(User.email == email)):

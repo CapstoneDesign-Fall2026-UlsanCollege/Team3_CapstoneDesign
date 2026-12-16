@@ -72,7 +72,7 @@ def resolve_session(request):
         user = db.get(User, session.user_id)
         if not user or not user.active:
             return None
-        if user.platform_admin and user.email != config("SMARTSERVE_PLATFORM_ADMIN_EMAIL").strip().lower():
+        if user.platform_admin and not reserved_admin_email(user.email):
             return None
         idle = 900 if user.platform_admin else 1800
         if time.time() - session.last_seen > idle:
@@ -193,7 +193,10 @@ class OwnerSignupInput(BaseModel):
 
 
 def reserved_admin_email(email):
-    return email == config("SMARTSERVE_PLATFORM_ADMIN_EMAIL", "").strip().lower()
+    return bool(email) and email in {
+        config("SMARTSERVE_PLATFORM_ADMIN_EMAIL").strip().lower(),
+        config("SMARTSERVE_ADDITIONAL_PLATFORM_ADMIN_EMAIL").strip().lower(),
+    }
 
 
 def signup_email_available(db, email, user):
@@ -414,7 +417,7 @@ def install_owner_auth(app):
             throttle(db, request, "login", email)
             user = db.scalar(select(User).where(User.email == email).with_for_update())
             valid = password_valid(user.password_hash if user else None, payload.password)
-            if not user or not user.active or not valid:
+            if not user or not user.active or not valid or (user.platform_admin and not reserved_admin_email(user.email)):
                 audit(db, "login_failed")
                 db.commit()
                 raise HTTPException(401, "Email or passphrase is incorrect")
@@ -507,7 +510,8 @@ def install_owner_auth(app):
                 if invite.consumed or invite.expires_at < time.time():
                     raise HTTPException(400, "This invitation is invalid or expired")
                 user = db.scalar(select(User).where(User.id == invite.user_id).with_for_update())
-                if not user or not user.active or user.password_hash:
+                if (not user or not user.active or user.password_hash
+                        or (user.platform_admin and not reserved_admin_email(user.email))):
                     raise HTTPException(400, "This invitation is no longer available")
                 invite.consumed = True
             else:

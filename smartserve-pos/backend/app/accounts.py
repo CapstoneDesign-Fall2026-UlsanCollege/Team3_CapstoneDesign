@@ -14,9 +14,9 @@ from . import models
 from .database import get_db
 from .phone import normalize_phone
 from .identity_models import ArchivedStore, Audit, Invitation, LoginSession, Membership, Store, User
-from .security import audit, identity_db, memberships, principal, recent_mfa
+from .security import audit, identity_db, memberships, principal, recent_mfa, reserved_admin_email
 from .mailer import send_owner_activation
-from .security_primitives import config, email_address, token_hash
+from .security_primitives import email_address, token_hash
 from .tenancy import purge_archived_stores
 
 router = APIRouter()
@@ -52,7 +52,7 @@ def invite_member(db, payload, actor, origin):
     if not store or not store.active:
         raise HTTPException(404, "Business not found")
     user = db.scalar(select(User).where(User.email == payload.email).with_for_update())
-    if payload.email == config("SMARTSERVE_PLATFORM_ADMIN_EMAIL").strip().lower() or (user and user.platform_admin):
+    if reserved_admin_email(payload.email) or (user and user.platform_admin):
         raise HTTPException(409, "The platform administrator is managed outside business memberships")
     if user is None:
         user = User(id=uuid4().hex, email=payload.email, name=payload.name.strip() or payload.email,

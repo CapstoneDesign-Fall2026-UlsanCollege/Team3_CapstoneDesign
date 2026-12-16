@@ -14,7 +14,8 @@ class SecurityAcceptanceTests(unittest.TestCase):
             directory = Path(temp)
             env = dict(os.environ, SMARTSERVE_ENV="test", DATABASE_URL="sqlite:///" + (directory / "identity.db").as_posix(),
                        SMARTSERVE_LOCAL_DATA=str(directory / "private"), SMARTSERVE_AUTH_SECRET=secrets.token_urlsafe(48),
-                       SMARTSERVE_PLATFORM_ADMIN_EMAIL="admin@example.test", SMARTSERVE_PUBLIC_ORIGIN="https://test.example",
+                       SMARTSERVE_PLATFORM_ADMIN_EMAIL="admin@example.test", SMARTSERVE_ADDITIONAL_PLATFORM_ADMIN_EMAIL="",
+                       SMARTSERVE_PUBLIC_ORIGIN="https://test.example",
                        SMARTSERVE_BOOTSTRAP_ADMIN="true", SMARTSERVE_TEST_MAIL_OUTBOX=str(directory / "outbox"))
             result = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("bootstrap_acceptance.py"))], env=env,
                                     cwd=Path(__file__).parent, text=True, capture_output=True, timeout=60)
@@ -25,7 +26,8 @@ class SecurityAcceptanceTests(unittest.TestCase):
             directory = Path(temp)
             env = dict(os.environ, SMARTSERVE_ENV="test", DATABASE_URL="sqlite:///" + (directory / "identity.db").as_posix(),
                        SMARTSERVE_LOCAL_DATA=str(directory / "private"), SMARTSERVE_AUTH_SECRET=secrets.token_urlsafe(48),
-                       SMARTSERVE_PLATFORM_ADMIN_EMAIL="admin@example.test", SMARTSERVE_PUBLIC_ORIGIN="http://testserver",
+                       SMARTSERVE_PLATFORM_ADMIN_EMAIL="admin@example.test", SMARTSERVE_ADDITIONAL_PLATFORM_ADMIN_EMAIL="",
+                       SMARTSERVE_PUBLIC_ORIGIN="http://testserver",
                        SMARTSERVE_BOOTSTRAP_ADMIN="false", SMARTSERVE_TEST_MAIL_OUTBOX=str(directory / "outbox"), SMARTSERVE_SECURITY_RESULTS=str(directory / "results.json"))
             result = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("security_acceptance.py"))], env=env,
                                     cwd=Path(__file__).parent, text=True, capture_output=True, timeout=120)

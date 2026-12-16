@@ -10,7 +10,7 @@ SmartServe uses individual accounts. New owners can create a business at `/regis
 | Owner | Own business setup, sales, catalog, stock, staff invitations/access, and operational tools |
 | Cashier | Own business checkout, orders, stock availability, and enabled workflow tools |
 
-New workspaces are created through owner signup. The owner completes initial setup from their authenticated session. Platform administration requires the designated platform administrator account, and a database constraint permits one platform administrator. Owners and cashiers can select businesses where they hold active memberships.
+New workspaces are created through owner signup. The owner completes initial setup from their authenticated session. Platform administrators must use an individually configured account and complete email verification at sign-in. Owners and cashiers can select businesses where they hold active memberships.
 
 PostgreSQL uses separate `store_<id>` schemas for each business. Local SQLite uses separate database files. The original store remains in the existing database as the `legacy` business; it is not assigned to an arbitrary account. The platform administrator can select it and invite its owner. Back up the database before migrating production.
 
@@ -63,13 +63,19 @@ Import these values into the existing Render service's protected environment set
 
 - `SMARTSERVE_ENV=production`
 - `SMARTSERVE_AUTH_SECRET` (persistent random value, at least 32 characters)
-- `SMARTSERVE_PLATFORM_ADMIN_EMAIL` (the sole admin email)
+- `SMARTSERVE_PLATFORM_ADMIN_EMAIL` (the primary administrator email)
 - `SMARTSERVE_BOOTSTRAP_ADMIN=true`
 - `SMARTSERVE_PUBLIC_ORIGIN` (the service's HTTPS origin)
 - `MAIL_PROVIDER=gmail_api`
 - `GMAIL_SENDER`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`
 
 Render is also detected as production automatically. Missing production authentication secrets prevent startup. On first properly configured startup, the server emails a one-use activation link only to the configured admin. No Render shell is required. It never auto-reassigns an existing admin. An unactivated, expired invitation can be reissued to that same address on a later restart; once a passphrase is set, automatic account creation stays closed.
+
+### Add a second platform administrator
+
+Set `SMARTSERVE_ADDITIONAL_PLATFORM_ADMIN_EMAIL` to one additional address in the protected Render service settings. Keep the existing primary address configured. On startup, SmartServe creates a separate account and emails a one-use activation link to the second address. The recipient chooses their own passphrase and completes email verification. The additional address must be unused by owner or staff accounts.
+
+Removing the additional address from the service settings and redeploying blocks that account's platform access, including existing sessions.
 
 Remove obsolete `SMARTSERVE_OWNER_USERNAME`, `SMARTSERVE_OWNER_PASSWORD`, `SMARTSERVE_OWNER_PASSWORD_SHA256` and `SMARTSERVE_SESSION_SECRET` settings. They no longer authenticate anyone. Old shared-owner cookies are ignored. Users must sign in using their individual accounts.
 
