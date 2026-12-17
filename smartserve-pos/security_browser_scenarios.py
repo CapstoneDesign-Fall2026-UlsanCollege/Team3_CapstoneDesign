@@ -21,9 +21,9 @@ def run_security_scenarios(browser, page, context, check, output, password, orig
         return ctx.request.post(origin + path, data=data, headers={"X-CSRF-Token": csrf})
 
     page.goto(origin)
-    expect(page.get_by_role("heading", name="Your business. Your own POS.")).to_be_visible()
-    page.get_by_role("button", name="Inventory", exact=True).click()
-    expect(page.get_by_role("table", name="Inventory example")).to_be_visible()
+    expect(page.get_by_role("heading", name="Make the sale.", exact=False)).to_be_visible()
+    page.get_by_role("tab", name="Retail", exact=True).click()
+    expect(page.get_by_role("tabpanel", name="Retail")).to_contain_text("40 → 39")
     page.get_by_role("navigation", name="Site navigation").get_by_role("link", name="Register").click()
     expect(page).to_have_url(origin + "/register")
     expect(page.get_by_role("heading", name="Create your business")).to_be_visible()
