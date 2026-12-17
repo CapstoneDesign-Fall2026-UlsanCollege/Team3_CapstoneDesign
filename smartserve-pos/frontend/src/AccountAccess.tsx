@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { apiRequest, jsonBody, type AccountSession } from "./api";
+import { AccountLayout } from "./AccountLayout";
 
 export function AccountAccess({ children }: { children: (session: AccountSession) => ReactNode }) {
   const [session, setSession] = useState<AccountSession | null>(null);
@@ -39,9 +40,10 @@ export function AccountAccess({ children }: { children: (session: AccountSession
   }, [session?.authenticated, session?.user?.role]);
   const challenge = session?.challenge === "verify_email";
   const registering = window.location.pathname.replace(/\/+$/, "") === "/register" && !challenge;
-  if (!session) return <main className="auth-page"><p role="status">Checking your secure session…</p></main>;
+  if (!session) return <AccountLayout><p role="status">Checking your secure session…</p></AccountLayout>;
   if (session.authenticated && !recovery.length) return <>{children(session)}</>;
-  return <main className="auth-page"><a className="setup-brand" href="/"><span>S</span> SmartServe</a><section className="auth-card">
+  const showEntryLinks = !challenge && !invitation && !recovery.length;
+  return <AccountLayout page={showEntryLinks ? (registering ? "register" : "login") : undefined}>
     <p className="setup-kicker">YOUR BUSINESS, PROTECTED</p><h1>{recovery.length ? "Keep your recovery codes safe." : challenge ? "Check your email." : invitation ? "Activate your SmartServe account" : registering ? "Create your business" : "Welcome back."}</h1>
     <p className="muted">{recovery.length ? "Save these one-use codes offline. You will need your passphrase as well if email is unavailable." : challenge ? `Enter the code sent to ${session.user?.email}. It expires in five minutes.` : invitation ? "Choose a private passphrase to activate your account." : registering ? "Use your email address to create an owner account and set up your own workspace." : "Sign in to the workspace your account is authorized to use."}</p>
     {error && <p className="setup-error" role="alert">{error}</p>}{message && <p className="notice" role="status">{message}</p>}
@@ -66,6 +68,5 @@ export function AccountAccess({ children }: { children: (session: AccountSession
       <button className="setup-primary" disabled={busy} type="submit">{busy ? "Verifying…" : challenge ? "Verify & sign in" : invitation ? "Activate my account" : "Sign in"}</button>
       {challenge && <><button type="button" disabled={busy || clock < resendAt} onClick={async () => { setBusy(true); setError(""); try { await apiRequest("/auth/mfa/resend", { method: "POST" }); setResendAt(Date.now() + 60000); setMessage("A new code was sent. The previous code no longer works."); } catch (failure) { setError(failure instanceof Error ? failure.message : "Could not resend."); } finally { setBusy(false); } }}>{clock < resendAt ? `Resend in ${Math.ceil((resendAt - clock) / 1000)}s` : "Resend email code"}</button><button type="button" disabled={busy} onClick={async () => { await apiRequest("/auth/logout", { method: "POST" }); window.location.assign("/login"); }}>Use a different account</button></>}
     </form>}
-    {!challenge && !invitation && !recovery.length && <p className="auth-footnote">{registering ? <a href="/login">Sign in to an existing account</a> : <a href="/register">Create your own business</a>}</p>}
-  </section></main>;
+  </AccountLayout>;
 }
