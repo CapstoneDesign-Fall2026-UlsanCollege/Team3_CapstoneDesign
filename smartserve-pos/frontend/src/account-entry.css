@@ -1,0 +1,285 @@
+.account-entry {
+  color-scheme: light;
+  --entry-paper: #fffef8;
+  --entry-ink: #18241c;
+  --entry-green: #173a2a;
+  --entry-deep: #102e21;
+  --entry-lime: #d9f294;
+  --entry-subtle: #526153;
+  --entry-line: #d5dccd;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--entry-paper);
+  color: var(--entry-ink);
+  font: 500 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.account-entry * { box-sizing: border-box; }
+
+.account-entry .account-entry-header {
+  display: flex;
+  align-items: center;
+  min-height: 73px;
+  padding: 12px clamp(18px, 4.3vw, 64px);
+  margin: 0;
+  border-bottom: 1px solid var(--entry-line);
+}
+
+.account-entry .account-entry-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--entry-ink);
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -.065em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.account-entry-brand small {
+  margin-left: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  vertical-align: super;
+}
+
+.account-entry-mark {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px 9px 9px 2px;
+  background: var(--entry-green);
+  color: var(--entry-lime);
+  letter-spacing: 0;
+}
+
+.account-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  flex: 1;
+}
+
+.account-entry-main {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  padding: clamp(28px, 6vw, 92px) clamp(19px, 5vw, 68px);
+}
+
+.account-entry .auth-card {
+  width: min(100%, 420px);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.account-entry .account-entry-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 25px;
+  margin: 0 0 23px;
+  border-bottom: 1px solid var(--entry-line);
+}
+
+.account-entry .account-entry-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 1px 1px 3px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--entry-subtle);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-entry .account-entry-nav a[aria-current="page"] {
+  color: var(--entry-green);
+  border-color: currentColor;
+  font-weight: 800;
+}
+
+.account-entry .account-entry-nav a:hover { color: var(--entry-green); }
+
+.account-entry .auth-card h1 {
+  margin: 0 0 8px;
+  color: var(--entry-ink);
+  font-size: clamp(29px, 3.45vw, 45px);
+  font-weight: 820;
+  line-height: 1.07;
+  letter-spacing: -.065em;
+  overflow-wrap: anywhere;
+}
+
+.account-entry .auth-card .muted {
+  margin: 0;
+  color: var(--entry-subtle);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.account-entry .auth-card form {
+  display: grid;
+  gap: 13px;
+  margin-top: 21px;
+}
+
+.account-entry .auth-card form label {
+  display: grid;
+  gap: 5px;
+  color: var(--entry-ink);
+  font-weight: 700;
+}
+
+.account-entry .auth-card input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 47px;
+  padding: 9px 11px;
+  border: 1px solid #bcc9ba;
+  border-radius: 6px;
+  background: var(--entry-paper);
+  color: var(--entry-ink);
+  font: inherit;
+}
+
+.account-entry .auth-card button {
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.account-entry .auth-card .setup-primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 5px 0 0;
+  padding: 10px 14px;
+  color: var(--entry-paper);
+  background: var(--entry-green);
+  border: 1px solid var(--entry-green);
+  font-weight: 760;
+  text-align: center;
+}
+
+.account-entry .auth-card .setup-primary:not(:disabled):hover { background: #25553d; }
+.account-entry .auth-card button:disabled { opacity: .62; }
+
+.account-entry .auth-card .account-entry-help {
+  margin-top: 5px;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--entry-green);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-entry a:focus-visible,
+.account-entry button:focus-visible,
+.account-entry input:focus-visible {
+  outline: 3px solid #277852;
+  outline-offset: 3px;
+}
+
+.account-entry .account-entry-story {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(29px, 6vw, 90px) clamp(19px, 6.3vw, 94px);
+  background: var(--entry-deep);
+  color: var(--entry-paper);
+}
+
+.account-entry-story-inner { max-width: 500px; }
+
+.account-entry .account-entry-kicker {
+  margin: 0 0 11px;
+  color: var(--entry-lime);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.account-entry .account-entry-story h2 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(35px, 5.55vw, 78px);
+  font-weight: 820;
+  letter-spacing: -.07em;
+  line-height: .98;
+}
+
+.account-entry .account-entry-description {
+  max-width: 35ch;
+  margin: 14px 0 0;
+  color: #d2e3d0;
+  font-size: 16px;
+}
+
+.account-entry-sale {
+  width: min(100%, 309px);
+  margin: 25px 0 0;
+  padding: 13px 16px;
+  border-radius: 8px 8px 8px 2px;
+  background: #f6f3e7;
+  color: var(--entry-ink);
+}
+
+.account-entry-sale figcaption,
+.account-entry-sale dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.account-entry-sale figcaption strong,
+.account-entry-sale dd {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.account-entry .account-entry-sale p {
+  margin: 5px 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.account-entry-sale dl {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-top: 7px;
+  border-top: 1px dashed #b9c5b5;
+}
+
+@media (max-width: 690px) {
+  .account-entry .account-entry-header { min-height: 61px; }
+  .account-entry-grid { grid-template-columns: minmax(0, 1fr); }
+  .account-entry-main { grid-column: 1; min-height: 371px; }
+  .account-entry .account-entry-story { grid-column: 1; grid-row: 2; }
+  .account-entry .account-entry-story h2 { max-width: none; }
+}
